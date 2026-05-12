@@ -1,0 +1,125 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">My Attempts</h2>
+
+        <a href="{% url 'core:home' %}" class="btn btn-primary">
+            Back to Home
+        </a>
+    </div>
+
+    {% if attempts %}
+
+        <div class="card shadow-sm border-0">
+
+            <div class="card-body">
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover align-middle">
+
+                        <thead class="table-dark">
+
+                            <tr>
+                                <th>#</th>
+                                <th>Quiz</th>
+                                <th>Score</th>
+                                <th>Performance</th>
+                                <th>Date</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for attempt in attempts %}
+
+                            <tr>
+
+                                <td>
+                                    {{ forloop.counter }}
+                                </td>
+
+                                <td>
+                                    <strong>{{ attempt.quiz.title }}</strong>
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-primary p-2">
+                                        {{ attempt.score }}/{{ attempt.total }}
+                                    </span>
+                                </td>
+
+                                <td>
+
+                                    {% widthratio attempt.score attempt.total 100 as percent %}
+
+                                    <div class="progress" style="height: 22px;">
+
+                                        <div
+                                            class="progress-bar"
+
+                                            role="progressbar"
+
+                                            style="width: {{ percent }}%;"
+
+                                            aria-valuenow="{{ percent }}"
+                                            aria-valuemin="0"
+                                            aria-valuemax="100">
+
+                                            {{ percent }}%
+
+                                        </div>
+
+                                    </div>
+
+                                </td>
+
+                                <td>
+                                    {{ attempt.completed_at|date:"d M Y, h:i A" }}
+                                </td>
+
+                            </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% else %}
+
+        <div class="card shadow-sm border-0 text-center p-5">
+
+            <div class="card-body">
+
+                <h4 class="mb-3">
+                    No Attempts Yet
+                </h4>
+
+                <p class="text-muted mb-4">
+                    You haven't attempted any quizzes yet.
+                </p>
+
+                <a href="{% url 'core:home' %}" class="btn btn-success btn-lg">
+                    Explore Quizzes
+                </a>
+
+            </div>
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,39 @@
+body {
+    padding-top: 70px;
+    background-color: #f8f9fa;
+}
+
+.card {
+    box-shadow: 0 0 10px rgba(0,0,0,0.05);
+    border-radius: 10px;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.3rem;
+}
+
+.btn {
+    border-radius: 8px;
+}
+
+.alert {
+    border-radius: 8px;
+}
+.option-box {
+    transition: 0.3s;
+    border: 1px solid #ddd;
+}
+
+.option-box:hover {
+    background-color: #f1f1f1;
+    cursor: pointer;
+}
+
+.card {
+    border-radius: 12px;
+}
+
+.btn-primary {
+    border-radius: 10px;
+}

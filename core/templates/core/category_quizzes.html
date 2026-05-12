@@ -1,0 +1,14 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<h2>Quizzes</h2>
+
+{% for quiz in quizzes %}
+    <div>
+        <h4>{{ quiz.title }}</h4>
+    </div>
+{% empty %}
+    <p>No quizzes found.</p>
+{% endfor %}
+
+{% endblock %}
